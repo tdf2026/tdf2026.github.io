@@ -1,0 +1,711 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Tour de France 2026 — Stage Guide</title>
+<style>
+  :root {
+    --jaune: #FFE100;
+    --vert: #00A859;
+    --rouge: #E60026;
+    --blanc: #F8F8F8;
+    --ink: #0E0E12;
+    --ink-soft: #3a3a44;
+    --line: #e4e4ea;
+    --bg: #fafafb;
+    --chip: #efeff3;
+    --shadow: 0 10px 30px rgba(0,0,0,.08);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* ---------- BANNER ---------- */
+  .banner {
+    position: relative;
+    height: 260px;
+    overflow: hidden;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    isolation: isolate;
+  }
+  .banner-bg {
+    position: absolute; inset: 0;
+    background: var(--jaune);
+    animation: jerseyCycle 16s ease-in-out infinite;
+    z-index: -2;
+  }
+  .banner-dots {
+    position: absolute; inset: 0;
+    background-image: radial-gradient(circle, var(--rouge) 4px, transparent 4.5px);
+    background-size: 28px 28px;
+    opacity: 0;
+    animation: dotsCycle 16s ease-in-out infinite;
+    z-index: -1;
+  }
+  .banner-grain {
+    position: absolute; inset: 0;
+    background-image: linear-gradient(180deg, rgba(0,0,0,0) 60%, rgba(0,0,0,.15) 100%);
+    z-index: 0;
+    pointer-events: none;
+  }
+  @keyframes jerseyCycle {
+    0%, 18%   { background: #FFE100; }
+    25%, 43%  { background: #00A859; }
+    50%, 68%  { background: #ffffff; }
+    75%, 93%  { background: #ffffff; }
+    100%      { background: #FFE100; }
+  }
+  @keyframes dotsCycle {
+    0%, 43%   { opacity: 0; }
+    50%, 68%  { opacity: 1; }
+    75%, 100% { opacity: 0; }
+  }
+  .banner-inner { position: relative; z-index: 1; padding: 0 24px; }
+  .banner h1 {
+    font-family: "Times New Roman", "Didot", "Bodoni Moda", serif;
+    font-weight: 900;
+    font-size: clamp(40px, 7vw, 84px);
+    letter-spacing: -0.02em;
+    line-height: 0.95;
+    margin: 0 0 10px;
+    text-transform: uppercase;
+  }
+  .banner h1 .accent { font-style: italic; font-weight: 400; }
+  .banner p {
+    margin: 0;
+    font-size: clamp(13px, 1.4vw, 16px);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    opacity: 0.85;
+  }
+  .jersey-pips { display: inline-flex; gap: 8px; margin-top: 14px; }
+  .jersey-pips span {
+    width: 10px; height: 10px; border-radius: 50%;
+    border: 1px solid rgba(0,0,0,.25);
+  }
+  .pip-y { background: #FFE100; }
+  .pip-g { background: #00A859; }
+  .pip-p { background: #fff; box-shadow: inset 0 0 0 2px #E60026; }
+  .pip-w { background: #fff; }
+
+  /* ---------- LAYOUT ---------- */
+  .wrap { max-width: 1280px; margin: 0 auto; padding: 24px 20px 80px; }
+
+  /* ---------- COUNTDOWN / TODAY CARD ---------- */
+  .countdown {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 18px 22px;
+    margin-bottom: 18px;
+    box-shadow: var(--shadow);
+    display: flex; align-items: center; gap: 22px; flex-wrap: wrap;
+    position: relative; overflow: hidden;
+  }
+  .countdown::before {
+    content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 6px;
+    background: linear-gradient(180deg, #FFE100 0% 25%, #00A859 25% 50%, #fff 50% 75%, #E60026 75% 100%);
+  }
+  .countdown .big {
+    font-family: "Times New Roman", serif;
+    font-size: clamp(32px, 5vw, 52px); font-weight: 900;
+    line-height: 1; letter-spacing: -0.02em;
+  }
+  .countdown .label {
+    font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--ink-soft); margin-bottom: 4px;
+  }
+  .countdown .sub { color: var(--ink-soft); font-size: 14px; }
+  .countdown .today-stage {
+    background: linear-gradient(90deg, #fff7c4, #ffe65a);
+    padding: 8px 14px; border-radius: 8px;
+    font-weight: 700; color: #5a4400;
+  }
+
+  /* ---------- TOOLBAR ---------- */
+  .toolbar {
+    position: sticky; top: 0; z-index: 5;
+    background: var(--bg);
+    padding: 14px 0 12px;
+    display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+    border-bottom: 1px solid var(--line);
+  }
+  .search {
+    flex: 1 1 280px; min-width: 220px;
+    display: flex; align-items: center; gap: 8px;
+    background: #fff; border: 1px solid var(--line); border-radius: 10px;
+    padding: 10px 12px; box-shadow: var(--shadow);
+  }
+  .search input {
+    border: none; outline: none; width: 100%;
+    font-size: 15px; color: var(--ink); background: transparent;
+  }
+  .filters, .regions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .regions::before {
+    content: "TV:"; font-size: 11px; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--ink-soft); margin-right: 4px;
+  }
+  .chip {
+    border: 1px solid var(--line); background: #fff;
+    padding: 8px 12px; border-radius: 999px;
+    font-size: 13px; cursor: pointer; user-select: none;
+    transition: all 0.15s ease;
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+  .chip:hover { border-color: #c8c8d2; }
+  .chip.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .chip .dot { width: 8px; height: 8px; border-radius: 50%; }
+  .chip.region { padding: 6px 10px; font-size: 12px; }
+
+  .meta-row {
+    display: flex; justify-content: space-between; align-items: baseline;
+    margin: 16px 0 10px; gap: 12px; flex-wrap: wrap;
+  }
+  .count { font-size: 13px; color: var(--ink-soft); }
+  .notice {
+    font-size: 12px; color: var(--ink-soft);
+    background: #fff8d6; border: 1px solid #f0e08a;
+    padding: 8px 12px; border-radius: 8px;
+  }
+
+  /* ---------- TABLE ---------- */
+  table {
+    width: 100%;
+    border-collapse: separate; border-spacing: 0;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    font-size: 14px;
+  }
+  thead th {
+    text-align: left;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ink-soft);
+    padding: 12px 10px;
+    background: #f6f6f9;
+    border-bottom: 1px solid var(--line);
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  thead th .sort-ind { opacity: 0.4; margin-left: 4px; }
+  thead th.sort-asc .sort-ind, thead th.sort-desc .sort-ind { opacity: 1; }
+  tbody td {
+    padding: 12px 10px;
+    border-bottom: 1px solid var(--line);
+    vertical-align: middle;
+  }
+  tbody tr:last-child td { border-bottom: none; }
+  tbody tr { transition: background 0.1s; }
+  tbody tr:hover { background: #fafafd; }
+  tbody tr.rest { background: #f4f4f7; color: var(--ink-soft); font-style: italic; }
+  tbody tr.rest:hover { background: #eeeef3; }
+  tbody tr.upcoming {
+    background: linear-gradient(90deg, rgba(255,225,0,0.22), rgba(255,225,0,0.05));
+    box-shadow: inset 4px 0 0 #FFE100;
+  }
+  tbody tr.upcoming:hover { background: linear-gradient(90deg, rgba(255,225,0,0.32), rgba(255,225,0,0.10)); }
+
+  .stage-num {
+    font-weight: 700; font-variant-numeric: tabular-nums;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .stage-num .stripe {
+    display: inline-block; width: 4px; height: 22px; border-radius: 2px;
+  }
+  .date { white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .date .dow { color: var(--ink-soft); font-size: 12px; margin-right: 4px; }
+  .route { font-weight: 500; min-width: 200px; }
+  .route .arrow { color: var(--ink-soft); margin: 0 6px; }
+  .type-tag {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 12px; font-weight: 600;
+    padding: 4px 8px; border-radius: 6px;
+    background: var(--chip);
+  }
+  .type-flat   { background: #e4f4ff; color: #0a5d8a; }
+  .type-hilly  { background: #ffeed4; color: #8a4d0a; }
+  .type-mtn    { background: #ffe0e6; color: #a01030; }
+  .type-itt    { background: #e8e4ff; color: #4a3a8a; }
+  .type-ttt    { background: #d4f0ea; color: #2a8a7a; }
+  .type-rest   { background: #ececf0; color: #555; }
+  .km { font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--ink-soft); }
+  .time { font-variant-numeric: tabular-nums; font-weight: 600; white-space: nowrap; }
+  .action {
+    font-variant-numeric: tabular-nums;
+    background: linear-gradient(90deg, #fff7c4 0%, #ffe65a 100%);
+    padding: 4px 8px; border-radius: 6px;
+    font-weight: 700; white-space: nowrap;
+    color: #5a4400;
+  }
+  .cal-btn {
+    display: inline-flex; align-items: center; gap: 4px;
+    margin-left: 6px; text-decoration: none;
+    font-size: 12px; color: var(--ink-soft);
+    padding: 3px 8px; border-radius: 6px;
+    border: 1px solid var(--line); background: #fff;
+    opacity: 0.85; transition: all .15s ease;
+    cursor: pointer; white-space: nowrap;
+  }
+  .cal-btn:hover {
+    opacity: 1; color: var(--ink);
+    background: #f0f0f5; border-color: #c8c8d2;
+  }
+  .cal-btn .cal-text { font-weight: 500; }
+  .tv { font-size: 12px; color: var(--ink-soft); white-space: nowrap; }
+  .tv strong { color: var(--ink); font-weight: 600; }
+  .jersey-watch { font-size: 12px; color: var(--ink-soft); }
+  .jersey-watch .jbadge {
+    display: inline-block; width: 10px; height: 10px; border-radius: 50%;
+    margin-right: 4px; vertical-align: -1px;
+    border: 1px solid rgba(0,0,0,.2);
+  }
+
+  @media (max-width: 1100px) {
+    .hide-md { display: none; }
+  }
+  @media (max-width: 880px) {
+    .banner { height: 200px; }
+    table { font-size: 13px; }
+    thead th, tbody td { padding: 10px 6px; }
+    .hide-sm { display: none; }
+  }
+
+  footer {
+    text-align: center; margin-top: 40px;
+    font-size: 12px; color: var(--ink-soft);
+  }
+  footer a { color: var(--ink); }
+</style>
+</head>
+<body>
+
+<header class="banner" aria-label="Tour de France 2026 banner">
+  <div class="banner-bg"></div>
+  <div class="banner-dots"></div>
+  <div class="banner-grain"></div>
+  <div class="banner-inner">
+    <h1>Tour <span class="accent">de</span> France <br/>2026</h1>
+    <p>21 Stages · 4–26 July · Barcelona → Paris</p>
+    <div class="jersey-pips" aria-hidden="true">
+      <span class="pip-y" title="Maillot Jaune"></span>
+      <span class="pip-g" title="Maillot Vert"></span>
+      <span class="pip-p" title="Maillot à Pois"></span>
+      <span class="pip-w" title="Maillot Blanc"></span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- Countdown / Today card -->
+  <div class="countdown" id="countdown">
+    <div>
+      <div class="label">Loading…</div>
+      <div class="big">—</div>
+    </div>
+  </div>
+
+  <!-- Toolbar -->
+  <div class="toolbar">
+    <label class="search">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+      <input id="q" type="search" placeholder="Search stages, towns, profile…" autocomplete="off" />
+    </label>
+    <div class="filters" id="filters">
+      <button class="chip active" data-filter="all">All</button>
+      <button class="chip" data-filter="flat"><span class="dot" style="background:#0a5d8a"></span>Flat</button>
+      <button class="chip" data-filter="hilly"><span class="dot" style="background:#8a4d0a"></span>Hilly</button>
+      <button class="chip" data-filter="mtn"><span class="dot" style="background:#a01030"></span>Mountain</button>
+      <button class="chip" data-filter="itt"><span class="dot" style="background:#4a3a8a"></span>ITT</button>
+      <button class="chip" data-filter="ttt"><span class="dot" style="background:#2a8a7a"></span>TTT</button>
+      <button class="chip" data-filter="rest"><span class="dot" style="background:#888"></span>Rest</button>
+    </div>
+    <div class="regions" id="regions"></div>
+  </div>
+
+  <div class="meta-row">
+    <div class="count" id="count">— stages shown</div>
+    <div class="notice">
+      Route &amp; distances verified against Wikipedia, cyclingstage.com, freewheelingfrance.com, bikeraceinfo.com and domestiquecycling.com.
+      Start times &amp; action windows remain estimates based on typical TdF scheduling — confirmed schedules publish at <a href="https://www.letour.fr" target="_blank" rel="noopener">letour.fr</a>. All times CEST.
+    </div>
+  </div>
+
+  <table id="tbl" aria-label="Tour de France 2026 stages">
+    <thead>
+      <tr>
+        <th data-sort="num">Stage<span class="sort-ind">↕</span></th>
+        <th data-sort="date">Date<span class="sort-ind">↕</span></th>
+        <th data-sort="route">Route<span class="sort-ind">↕</span></th>
+        <th data-sort="type">Profile<span class="sort-ind">↕</span></th>
+        <th data-sort="km" class="hide-sm">Km<span class="sort-ind">↕</span></th>
+        <th data-sort="elev" class="hide-sm">Elev<span class="sort-ind">↕</span></th>
+        <th data-sort="start">Start<span class="sort-ind">↕</span></th>
+        <th data-sort="action">Action Hour<span class="sort-ind">↕</span></th>
+        <th class="hide-md">TV</th>
+        <th class="hide-md">Jersey Watch</th>
+      </tr>
+    </thead>
+    <tbody id="tbody"></tbody>
+  </table>
+
+  <footer>
+    Built for fans of la Grande Boucle · Weather via <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a> · Allez allez allez!
+  </footer>
+
+</main>
+
+<script>
+  // ============================================================
+  // TdF 2026 — Stage data
+  // Route based on the October 2025 ASO announcement.
+  // Start / action times are TYPICAL estimates by profile.
+  // Coordinates are for the FINISH town (used for weather).
+  // type: "flat" | "hilly" | "mtn" | "itt" | "rest"
+  // ============================================================
+  // Route verified against Wikipedia, cyclingstage.com, freewheelingfrance.com,
+  // bikeraceinfo.com and domestiquecycling.com (all converge on the same stages,
+  // distances and finish cities). Totals: 3,333 km / 54,450 m elevation gain.
+  // Stage profile classifications follow the majority of sources where they disagree.
+  // Start / action times remain estimates by stage type until ASO publishes them.
+  const STAGES = [
+    { num: 1,  date: "2026-07-04", from: "Barcelona", to: "Barcelona",                         type: "ttt",   km: 19.7, elev: 350,  start: "14:30", action: "16:00–17:00", lat: 41.39, lon: 2.16,   note: "Team time trial — first yellow jersey for the winning squad" },
+    { num: 2,  date: "2026-07-05", from: "Tarragona", to: "Barcelona",                         type: "hilly", km: 182,  elev: 2400, start: "13:15", action: "16:00–17:15", lat: 41.39, lon: 2.16,   note: "Hilly Catalan loop — punchy finish, not a pure sprint" },
+    { num: 3,  date: "2026-07-06", from: "Granollers", to: "Les Angles",                       type: "mtn",   km: 196,  elev: 4000, start: "12:15", action: "15:30–17:15", lat: 42.57, lon: 2.07,   note: "Crossing into France — first Pyrenean summit, polka-dot opens" },
+    { num: 4,  date: "2026-07-07", from: "Carcassonne", to: "Foix",                            type: "hilly", km: 182,  elev: 2600, start: "13:00", action: "16:00–17:15", lat: 42.96, lon: 1.61,   note: "Hilly transition through the Ariège — break or reduced sprint" },
+    { num: 5,  date: "2026-07-08", from: "Lannemezan", to: "Pau",                              type: "flat",  km: 158,  elev: 1300, start: "13:30", action: "16:45–17:30", lat: 43.30, lon: -0.37,  note: "Sprinters' day — first true bunch kick" },
+    { num: 6,  date: "2026-07-09", from: "Pau", to: "Gavarnie-Gèdre",                          type: "mtn",   km: 186,  elev: 4100, start: "12:00", action: "15:00–17:00", lat: 42.78, lon: 0.00,   note: "Pyrenean queen stage — Tourmalet & summit finish" },
+    { num: 7,  date: "2026-07-10", from: "Hagetmau", to: "Bordeaux",                           type: "flat",  km: 175,  elev: 1200, start: "13:30", action: "16:45–17:30", lat: 44.84, lon: -0.58,  note: "Bordeaux returns — flat run to a sprint finish" },
+    { num: 8,  date: "2026-07-11", from: "Périgueux", to: "Bergerac",                          type: "flat",  km: 182,  elev: 1500, start: "13:15", action: "16:45–17:30", lat: 44.85, lon: 0.48,   note: "Vineyards & a bunch kick" },
+    { num: 9,  date: "2026-07-12", from: "Malemort", to: "Ussel",                              type: "hilly", km: 185,  elev: 3400, start: "12:45", action: "15:45–17:15", lat: 45.55, lon: 2.31,   note: "Hilly Corrèze — breakaway has a good shot" },
+    { num: -1, date: "2026-07-13", from: "Rest day — Cantal",                                  to: "", type: "rest", km: 0, elev: 0, start: "—", action: "—", lat: 44.93, lon: 2.45,             note: "Travel & press conferences" },
+    { num: 10, date: "2026-07-14", from: "Aurillac", to: "Le Lioran",                          type: "mtn",   km: 167,  elev: 3900, start: "12:30", action: "15:30–17:00", lat: 45.10, lon: 2.74,   note: "Bastille Day in the Massif Central — Cat 2 summit finish at Le Lioran" },
+    { num: 11, date: "2026-07-15", from: "Vichy", to: "Nevers",                                type: "flat",  km: 161,  elev: 1800, start: "13:30", action: "16:45–17:30", lat: 46.99, lon: 3.16,   note: "Flat day — last clean sprint for a while" },
+    { num: 12, date: "2026-07-16", from: "Nevers Magny-Cours", to: "Chalon-sur-Saône",         type: "flat",  km: 181,  elev: 1400, start: "13:15", action: "16:45–17:30", lat: 46.78, lon: 4.85,   note: "Burgundy plains — bunch sprint" },
+    { num: 13, date: "2026-07-17", from: "Dole", to: "Belfort",                                type: "hilly", km: 205,  elev: 2700, start: "12:30", action: "16:00–17:30", lat: 47.64, lon: 6.86,   note: "Long hilly stage into the Jura" },
+    { num: 14, date: "2026-07-18", from: "Mulhouse", to: "Le Markstein",                       type: "mtn",   km: 155,  elev: 3800, start: "12:30", action: "15:30–17:00", lat: 47.93, lon: 7.04,   note: "Vosges queen stage — multiple Cat 1 climbs" },
+    { num: 15, date: "2026-07-19", from: "Champagnole", to: "Plateau de Solaison",             type: "mtn",   km: 184,  elev: 4700, start: "12:00", action: "15:00–17:15", lat: 46.07, lon: 6.39,   note: "Brutal climb to a new summit finish" },
+    { num: -1, date: "2026-07-20", from: "Rest day — Haute-Savoie",                            to: "", type: "rest", km: 0, elev: 0, start: "—", action: "—", lat: 46.40, lon: 6.59,             note: "Final reset before the Alps" },
+    { num: 16, date: "2026-07-21", from: "Évian-les-Bains", to: "Thonon-les-Bains",            type: "itt",   km: 26,   elev: 250,  start: "13:00", action: "16:30–17:30", lat: 46.37, lon: 6.48,   note: "Only ITT of the race — 26 km along Lake Geneva" },
+    { num: 17, date: "2026-07-22", from: "Chambéry", to: "Voiron",                             type: "flat",  km: 175,  elev: 2000, start: "13:15", action: "16:30–17:30", lat: 45.37, lon: 5.59,   note: "Flat-ish run before the Alpine finale" },
+    { num: 18, date: "2026-07-23", from: "Voiron", to: "Orcières-Merlette",                    type: "mtn",   km: 185,  elev: 4200, start: "12:00", action: "15:00–17:00", lat: 44.69, lon: 6.32,   note: "Alpine summit finish — GC contenders attack" },
+    { num: 19, date: "2026-07-24", from: "Gap", to: "Alpe d'Huez",                             type: "mtn",   km: 128,  elev: 3700, start: "12:30", action: "15:00–17:00", lat: 45.09, lon: 6.07,   note: "First Alpe d'Huez stage — short and explosive" },
+    { num: 20, date: "2026-07-25", from: "Le Bourg-d'Oisans", to: "Alpe d'Huez",               type: "mtn",   km: 171,  elev: 5600, start: "11:45", action: "15:00–17:15", lat: 45.09, lon: 6.07,   note: "Double Alpe d'Huez — the Tour's hardest day" },
+    { num: 21, date: "2026-07-26", from: "Thoiry", to: "Paris (Champs-Élysées)",               type: "flat",  km: 130,  elev: 1000, start: "16:30", action: "19:00–20:30", lat: 48.86, lon: 2.35,   note: "Champagne and the final sprint on the Champs-Élysées" },
+  ];
+
+  const TYPE_META = {
+    flat:  { label: "Flat",     color: "#0a5d8a", cls: "type-flat" },
+    hilly: { label: "Hilly",    color: "#8a4d0a", cls: "type-hilly" },
+    mtn:   { label: "Mountain", color: "#a01030", cls: "type-mtn" },
+    itt:   { label: "ITT",      color: "#4a3a8a", cls: "type-itt" },
+    ttt:   { label: "TTT",      color: "#2a8a7a", cls: "type-ttt" },
+    rest:  { label: "Rest day", color: "#888",    cls: "type-rest" },
+  };
+
+  const JERSEY_WATCH = {
+    flat:  ["g", "y"],
+    hilly: ["y", "p", "w"],
+    mtn:   ["y", "p", "w"],
+    itt:   ["y", "w"],
+    ttt:   ["y"],
+    rest:  [],
+  };
+  const JERSEY_COLOR = { y: "#FFE100", g: "#00A859", p: "#fff", w: "#fff" };
+  const JERSEY_NAME  = { y: "Yellow", g: "Green", p: "Polka", w: "White" };
+
+  // ---------- TV broadcasters by region ----------
+  // Reflects 2025-onward rights. Eurosport channels rebranded to TNT Sports / HBO Max in many markets.
+  const REGIONS = [
+    { code: "FR", flag: "🇫🇷", label: "France",    bx: "France 2 / France 3",       lang: ["fr"] },
+    { code: "UK", flag: "🇬🇧", label: "UK",        bx: "ITV4 + TNT Sports",         lang: ["en-GB"] },
+    { code: "US", flag: "🇺🇸", label: "US",        bx: "Peacock (NBC Sports)",      lang: ["en-US"] },
+    { code: "DE", flag: "🇩🇪", label: "Germany",   bx: "ARD / Eurosport",           lang: ["de"] },
+    { code: "IT", flag: "🇮🇹", label: "Italy",     bx: "RAI Sport / Eurosport",     lang: ["it"] },
+    { code: "ES", flag: "🇪🇸", label: "Spain",     bx: "RTVE / Eurosport",          lang: ["es"] },
+    { code: "AU", flag: "🇦🇺", label: "Australia", bx: "SBS",                       lang: ["en-AU"] },
+    { code: "WW", flag: "🌍",   label: "World",     bx: "Eurosport / HBO Max",      lang: [] },
+  ];
+
+  // ---------- Google Calendar link for a stage's Action Hour ----------
+  // CEST = UTC+2 in July; convert local hour to UTC by subtracting 2.
+  function gcalLink(s) {
+    if (s.type === "rest" || !s.action || s.action === "—") return "#";
+    const parts = s.action.split(/[–-]/).map(x => x.trim());
+    if (parts.length !== 2) return "#";
+    const toUTCstamp = (timeStr) => {
+      const [h, m] = timeStr.split(":").map(Number);
+      const d = new Date(s.date + "T00:00:00Z");
+      d.setUTCHours(h - 2, m, 0, 0);  // CEST → UTC
+      return d.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
+    };
+    const startUTC = toUTCstamp(parts[0]);
+    const endUTC   = toUTCstamp(parts[1]);
+    const title = `TdF 2026 S${s.num}: ${s.from} → ${s.to}`;
+    const details = [
+      `${TYPE_META[s.type].label} · ${s.km} km · ↑ ${s.elev.toLocaleString()} m`,
+      `Stage start: ${s.start} CEST`,
+      `Action hour: ${s.action} CEST`,
+      ``,
+      s.note,
+      ``,
+      `Watch: https://www.letour.fr`,
+    ].join("\n");
+    const location = s.to || s.from;
+    return "https://calendar.google.com/calendar/render?action=TEMPLATE"
+      + `&text=${encodeURIComponent(title)}`
+      + `&dates=${startUTC}/${endUTC}`
+      + `&details=${encodeURIComponent(details)}`
+      + `&location=${encodeURIComponent(location)}`;
+  }
+
+  // ---------- Date helpers ----------
+  const TODAY = new Date();
+  function isoToday() {
+    const y = TODAY.getFullYear(), m = String(TODAY.getMonth() + 1).padStart(2, "0"), d = String(TODAY.getDate()).padStart(2, "0");
+    return `${y}-${m}-${d}`;
+  }
+  function daysBetween(isoA, isoB) {
+    const a = new Date(isoA + "T12:00:00"), b = new Date(isoB + "T12:00:00");
+    return Math.round((a - b) / 86400000);
+  }
+  function dowShort(iso) {
+    return new Date(iso + "T12:00:00").toLocaleDateString("en-GB", { weekday: "short" });
+  }
+  function dateShort(iso) {
+    return new Date(iso + "T12:00:00").toLocaleDateString("en-GB", { day: "2-digit", month: "short" });
+  }
+  function dowLong(iso) {
+    return new Date(iso + "T12:00:00").toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" });
+  }
+
+  // ---------- Render: Countdown card ----------
+  function renderCountdown() {
+    const today = isoToday();
+    const el = document.getElementById("countdown");
+    const todayStage = STAGES.find(s => s.date === today);
+    const firstStage = STAGES[0];
+    const lastStage  = STAGES[STAGES.length - 1];
+    const daysToStart = daysBetween(firstStage.date, today);
+    const daysToEnd   = daysBetween(lastStage.date, today);
+
+    if (todayStage) {
+      const meta = TYPE_META[todayStage.type];
+      if (todayStage.type === "rest") {
+        el.innerHTML = `
+          <div>
+            <div class="label">Today · Rest Day</div>
+            <div class="big">${todayStage.from.replace("Rest day — ", "")}</div>
+            <div class="sub">${dowLong(today)} · racing resumes tomorrow</div>
+          </div>`;
+      } else {
+        el.innerHTML = `
+          <div style="flex:1">
+            <div class="label">Today · Stage ${todayStage.num}</div>
+            <div class="big">${todayStage.from} → ${todayStage.to}</div>
+            <div class="sub">${dowLong(today)} · ${meta.label} · ${todayStage.km} km</div>
+          </div>
+          <div class="today-stage">
+            Start ${todayStage.start} · Action ${todayStage.action}
+          </div>`;
+      }
+    } else if (daysToStart > 0) {
+      el.innerHTML = `
+        <div>
+          <div class="label">Countdown to Grand Départ</div>
+          <div class="big">T-${daysToStart} day${daysToStart === 1 ? "" : "s"}</div>
+          <div class="sub">${dowLong(firstStage.date)} · Barcelona</div>
+        </div>`;
+    } else if (daysToEnd >= 0) {
+      const nextStage = STAGES.find(s => s.date > today);
+      el.innerHTML = `
+        <div>
+          <div class="label">Tour in progress</div>
+          <div class="big">Stage ${nextStage ? nextStage.num : "—"} next</div>
+          <div class="sub">${nextStage ? `${dowLong(nextStage.date)} · ${nextStage.from} → ${nextStage.to}` : ""}</div>
+        </div>`;
+    } else {
+      el.innerHTML = `
+        <div>
+          <div class="label">Tour de France 2026</div>
+          <div class="big">Race finished</div>
+          <div class="sub">Champagne on the Champs · see you in 2027</div>
+        </div>`;
+    }
+  }
+
+  // ---------- Render: Region selector ----------
+  let activeRegion = "WW";
+  function detectRegion() {
+    const lang = (navigator.language || "").toLowerCase();
+    for (const r of REGIONS) {
+      for (const l of r.lang) {
+        if (lang === l.toLowerCase() || lang.startsWith(l.toLowerCase().split("-")[0] + "-")) return r.code;
+      }
+    }
+    return "WW";
+  }
+  function renderRegions() {
+    const wrap = document.getElementById("regions");
+    activeRegion = detectRegion();
+    wrap.innerHTML = REGIONS.map(r =>
+      `<button class="chip region ${r.code === activeRegion ? "active" : ""}" data-region="${r.code}" title="${r.bx}">${r.flag} ${r.code}</button>`
+    ).join("");
+    wrap.querySelectorAll(".chip.region").forEach(btn => {
+      btn.addEventListener("click", () => {
+        activeRegion = btn.dataset.region;
+        wrap.querySelectorAll(".chip.region").forEach(b => b.classList.toggle("active", b.dataset.region === activeRegion));
+        render();
+      });
+    });
+  }
+  function currentBroadcaster() {
+    return (REGIONS.find(r => r.code === activeRegion) || REGIONS[REGIONS.length - 1]).bx;
+  }
+
+  // ---------- Render: Table ----------
+  const tbody = document.getElementById("tbody");
+  const countEl = document.getElementById("count");
+  const qEl = document.getElementById("q");
+  const filterEls = document.querySelectorAll("#filters .chip");
+
+  let state = { q: "", filter: "all", sortKey: "num", sortDir: 1 };
+
+  // The next stage whose date is today or in the future (skip rest days when possible).
+  function upcomingStageDate() {
+    const today = isoToday();
+    const next = STAGES.find(s => s.date >= today && s.type !== "rest");
+    return next ? next.date : null;
+  }
+
+  function rowHTML(s, upcomingDate) {
+    const meta = TYPE_META[s.type];
+    const isUpcoming = s.date === upcomingDate;
+    const cls = (s.type === "rest" ? "rest" : "") + (isUpcoming ? " upcoming" : "");
+
+    if (s.type === "rest") {
+      return `<tr class="${cls}" data-type="rest" data-stage-key="${s.date}">
+        <td class="stage-num"><span class="stripe" style="background:${meta.color}"></span>—</td>
+        <td class="date"><span class="dow">${dowShort(s.date)}</span>${dateShort(s.date)}</td>
+        <td class="route" colspan="2">${s.from}</td>
+        <td class="km hide-sm">—</td>
+        <td class="km hide-sm">—</td>
+        <td class="time">—</td>
+        <td>—</td>
+        <td class="hide-md tv">—</td>
+        <td class="hide-md jersey-watch">${s.note}</td>
+      </tr>`;
+    }
+    const jerseys = (JERSEY_WATCH[s.type] || []).map(j => {
+      const style = j === "p"
+        ? `background:#fff;box-shadow:inset 0 0 0 2px #E60026`
+        : `background:${JERSEY_COLOR[j]}`;
+      return `<span class="jbadge" style="${style}" title="${JERSEY_NAME[j]}"></span>`;
+    }).join("");
+    return `<tr class="${cls}" data-type="${s.type}" data-stage-key="${s.date}">
+      <td><span class="stage-num"><span class="stripe" style="background:${meta.color}"></span>${s.num}</span></td>
+      <td class="date"><span class="dow">${dowShort(s.date)}</span>${dateShort(s.date)}</td>
+      <td class="route">${s.from} <span class="arrow">→</span> ${s.to}</td>
+      <td><span class="type-tag ${meta.cls}">${meta.label}</span></td>
+      <td class="km hide-sm">${s.km} km</td>
+      <td class="km hide-sm">↑ ${s.elev.toLocaleString()} m</td>
+      <td class="time">${s.start}</td>
+      <td><span class="action">${s.action}</span> <a class="cal-btn" href="${gcalLink(s)}" target="_blank" rel="noopener" title="Add Action Hour to Google Calendar">📅 <span class="cal-text">Add to Google Calendar</span></a></td>
+      <td class="hide-md tv"><strong>${currentBroadcaster()}</strong></td>
+      <td class="hide-md jersey-watch">${jerseys}${s.note}</td>
+    </tr>`;
+  }
+
+  function render() {
+    const q = state.q.trim().toLowerCase();
+    let rows = [...STAGES];
+
+    rows.sort((a, b) => {
+      let av, bv;
+      switch (state.sortKey) {
+        case "num":   av = a.num < 0 ? 999 : a.num; bv = b.num < 0 ? 999 : b.num; break;
+        case "date":  av = a.date; bv = b.date; break;
+        case "route": av = a.from; bv = b.from; break;
+        case "type":  av = a.type; bv = b.type; break;
+        case "km":    av = a.km; bv = b.km; break;
+        case "elev":  av = a.elev; bv = b.elev; break;
+        case "start": av = a.start; bv = b.start; break;
+        case "action":av = a.action; bv = b.action; break;
+        default:      av = a.num; bv = b.num;
+      }
+      if (av < bv) return -1 * state.sortDir;
+      if (av > bv) return  1 * state.sortDir;
+      return 0;
+    });
+
+    const filtered = rows.filter(s => {
+      if (state.filter !== "all" && s.type !== state.filter) return false;
+      if (!q) return true;
+      const blob = `${s.num} ${s.from} ${s.to} ${TYPE_META[s.type].label} ${s.note}`.toLowerCase();
+      return blob.includes(q);
+    });
+
+    const upcomingDate = upcomingStageDate();
+    tbody.innerHTML = filtered.map(s => rowHTML(s, upcomingDate)).join("");
+    const stageCount = filtered.filter(s => s.type !== "rest").length;
+    const restCount  = filtered.filter(s => s.type === "rest").length;
+    countEl.textContent = `${stageCount} stage${stageCount === 1 ? "" : "s"}${restCount ? ` + ${restCount} rest day${restCount === 1 ? "" : "s"}` : ""} shown`;
+
+    document.querySelectorAll("thead th").forEach(th => {
+      th.classList.remove("sort-asc", "sort-desc");
+      const ind = th.querySelector(".sort-ind");
+      if (!ind) return;
+      if (th.dataset.sort === state.sortKey) {
+        th.classList.add(state.sortDir === 1 ? "sort-asc" : "sort-desc");
+        ind.textContent = state.sortDir === 1 ? "↑" : "↓";
+      } else {
+        ind.textContent = "↕";
+      }
+    });
+
+  }
+
+  // ---------- Events ----------
+  qEl.addEventListener("input", e => { state.q = e.target.value; render(); });
+
+  filterEls.forEach(btn => {
+    btn.addEventListener("click", () => {
+      filterEls.forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      state.filter = btn.dataset.filter;
+      render();
+    });
+  });
+
+  document.querySelectorAll("thead th[data-sort]").forEach(th => {
+    th.addEventListener("click", () => {
+      const key = th.dataset.sort;
+      if (state.sortKey === key) state.sortDir *= -1;
+      else { state.sortKey = key; state.sortDir = 1; }
+      render();
+    });
+  });
+
+  // ---------- Init ----------
+  renderCountdown();
+  renderRegions();
+  render();
+  loadWeather();
+</script>
+
+</body>
+</html>
